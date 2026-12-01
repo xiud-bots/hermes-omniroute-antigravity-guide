@@ -1,0 +1,35 @@
+# Template sanitizado para ~/.cliproxyapi/config.yaml (chmod 600)
+config-version: 8
+
+server:
+  host: "127.0.0.1"
+  port: 8317
+
+access:
+  api-keys:
+    - "cpa-local-<SUA_CHAVE_GERADA>"
+
+routing:
+  retry:
+    request-retry: 1
+    max-retry-credentials: 0
+    max-retry-interval: 2
+  cooldown:
+    disable-cooling: true
+
+oauth:
+  # Recomenda-se usar o caminho absoluto: /home/<seu-usuario>/.cliproxyapi/auths
+  auth-dir: "/home/<seu-usuario>/.cliproxyapi/auths"
+  providers:
+    antigravity:
+      sensitive-patterns-replace:
+        - pattern: '<!-- End Hermes runtime environment -->'
+          replacement: ""
+        - pattern: '(?s)For help with Hermes Agent itself.*?don''t guess or invent workarounds\.'
+          replacement: ""
+        - pattern: '(?s)# Finishing the job.*?inventing a result\.'
+          replacement: ""
+        - pattern: '(?s)# Google model operational directives.*?execute it\.'
+          replacement: ""
+        - pattern: '(?s)## Mid-turn user steering.*?already handled\)\.'
+          replacement: ""

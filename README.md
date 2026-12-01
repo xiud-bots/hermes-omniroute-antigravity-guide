@@ -36,6 +36,7 @@ Essa arquitetura permite que agentes autônomos locais e subagentes executem inf
   - [[02 - Instalação & Configuração/02.7 - Configuração do Hermes Agent|02.7 - Configuração Completa do Hermes Agent]]
   - [[02 - Instalação & Configuração/02.8 - Instalação e Configuração no Windows|02.8 - Guia de Instalação e Setup no Windows]]
   - [[02 - Instalação & Configuração/02.9 - Gateway na Oracle Cloud (Ampere Always Free)|02.9 - Gateway Remoto na Oracle Cloud (Ampere Always Free)]]
+  - [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
 - **03 - Validação & Smoke Tests:**
   - [[03 - Validação & Smoke Tests/03.1 - Testes Automatizados (Script)|03.1 - Execução do Script de Smoke Test]]
   - [[03 - Validação & Smoke Tests/03.2 - Testes Manuais (cURL & Hermes CLI)|03.2 - Verificação Manual via cURL e CLI]]
@@ -263,6 +264,20 @@ O script realizará 4 etapas de teste:
 
 ### 4. Permissões de Backend no Hermes
 - Se o Hermes estiver bloqueado para executar comandos do sistema ou criar profiles, configure `terminal.backend: local` em `~/.hermes/config.yaml` e reinicie a sessão.
+
+---
+
+## ⚡ Alternativa Paralela: CLIProxyAPI (Gemini 4 Hydrogen)
+
+Caso deseje acessar imediatamente os modelos mais novos do Google Antigravity (`gemini-4-hydrogen-high`, `gemini-4-neon-xhigh`, `gemini-3.8-flash-tiered`, `claude-sonnet-5-5-high`) em paralelo ao OmniRoute, utilize o **CLIProxyAPI** na porta `127.0.0.1:8317`.
+
+### Resumo de Configuração no Hermes
+1. **Instale e autentique o CLIProxyAPI:** baixe a release `linux_amd64` em `~/.cliproxyapi/bin/`, habilite o serviço [`systemd/cliproxyapi.service`](systemd/cliproxyapi.service) e faça login com `-antigravity-login`.
+2. **Aplique os filtros anti-429 em `~/.cliproxyapi/config.yaml`:** utilize [`config/cliproxyapi.config.example.yaml`](config/cliproxyapi.config.example.yaml) com `routing.cooldown.disable-cooling: true` e `oauth.providers.antigravity.sensitive-patterns-replace` (remove tags do system prompt do Hermes que disparam bloqueio `429 RESOURCE_EXHAUSTED` no upstream).
+3. **Configure o Hermes (`~/.hermes/config.yaml` e `~/.hermes/.env`):** aponte para `http://127.0.0.1:8317/v1` com `model.default: gemini-4-hydrogen-high`, `api_mode: chat_completions`, `api_key: ${CLIPROXYAPI_KEY}` e `fallback_providers` encadeando `gemini-4-neon-xhigh` → `claude-sonnet-5-5-high` → `Antigravity-Smart` (OmniRoute `:20128`), conforme [`config/hermes-cliproxyapi.config.example.yaml`](config/hermes-cliproxyapi.config.example.yaml).
+4. **Valide o setup:** execute `./scripts/test-cliproxyapi-hermes.sh` (ou `hermes chat -q "Responda apenas: OK" --oneshot`).
+
+📖 **Passo a passo completo:** [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
 
 ---
 

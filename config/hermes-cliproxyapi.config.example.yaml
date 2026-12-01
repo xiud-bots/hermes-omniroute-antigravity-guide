@@ -1,0 +1,47 @@
+# Trecho sanitizado para ~/.hermes/config.yaml (ou ~/.hermes/profiles/<perfil>/config.yaml)
+model:
+  default: gemini-4-hydrogen-high
+  provider: custom
+  base_url: http://127.0.0.1:8317/v1
+  api_mode: chat_completions
+  api_key: ${CLIPROXYAPI_KEY}
+
+custom_providers:
+  - name: CLIProxyAPI (127.0.0.1:8317)
+    base_url: http://127.0.0.1:8317/v1
+    key_env: CLIPROXYAPI_KEY
+    model: gemini-4-hydrogen-high
+    models:
+      gemini-4-hydrogen-high: {}
+      gemini-4-hydrogen-xhigh: {}
+      gemini-4-hydrogen-medium: {}
+      gemini-4-hydrogen-low: {}
+      gemini-4-neon-xhigh: {}
+      gemini-4-neon-high: {}
+      gemini-4-carbon-high: {}
+      gemini-3.8-flash-tiered: {}
+      gemini-3-flash: {}
+      claude-opus-5-5-high: {}
+      claude-sonnet-5-5-high: {}
+    models_discovered: true
+
+fallback_providers:
+  - provider: custom
+    model: gemini-4-neon-xhigh
+    base_url: http://127.0.0.1:8317/v1
+    api_mode: chat_completions
+    api_key: ${CLIPROXYAPI_KEY}
+  - provider: custom
+    model: claude-sonnet-5-5-high
+    base_url: http://127.0.0.1:8317/v1
+    api_mode: chat_completions
+    api_key: ${CLIPROXYAPI_KEY}
+  - provider: custom
+    model: Antigravity-Smart
+    base_url: http://127.0.0.1:20128/v1
+    api_mode: chat_completions
+    api_key: ${HERMES_CUSTOM_LOCALHOST_20128_API_KEY}
+
+terminal:
+  backend: local
+  timeout: 180

@@ -1,0 +1,15 @@
+[Unit]
+Description=CLIProxyAPI Local Gateway (Parallel to OmniRoute)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.cliproxyapi
+ExecStart=%h/.cliproxyapi/bin/cli-proxy-api -config %h/.cliproxyapi/config.yaml
+Restart=on-failure
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
