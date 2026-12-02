@@ -22,7 +22,8 @@
 │   ├── [[02 - Instalação & Configuração/02.7 - Configuração do Hermes Agent|02.7 - Configuração Completa do Hermes Agent]]
 │   ├── [[02 - Instalação & Configuração/02.8 - Instalação e Configuração no Windows|02.8 - Guia de Instalação e Setup no Windows]]
 │   ├── [[02 - Instalação & Configuração/02.9 - Gateway na Oracle Cloud (Ampere Always Free)|02.9 - Gateway Remoto na Oracle Cloud (Ampere Always Free)]]
-│   └── [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
+│   ├── [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
+│   └── [[02 - Instalação & Configuração/02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes|02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes]]
 │
 ├── 03 - Validação & Smoke Tests
 │   ├── [[03 - Validação & Smoke Tests/03.1 - Testes Automatizados (Script)|03.1 - Execução do Script de Smoke Test]]

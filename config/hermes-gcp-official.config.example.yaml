@@ -1,0 +1,19 @@
+# Template sanitizado para ~/.hermes/config.yaml usando API Oficial Google Gemini (Créditos GCP)
+# Requer GEMINI_API_KEY configurada em ~/.hermes/.env (chmod 600)
+
+model:
+  default: gemini-4-hydrogen
+  provider: gemini
+  context_length: 128000
+
+fallback_providers:
+  - provider: gemini
+    model: gemini-4-neon
+  - provider: gemini
+    model: gemini-3.8-flash
+  - provider: gemini
+    model: gemini-3.5-flash-lite
+
+terminal:
+  backend: local
+  timeout: 180

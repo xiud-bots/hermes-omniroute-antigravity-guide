@@ -37,6 +37,7 @@ Essa arquitetura permite que agentes autônomos locais e subagentes executem inf
   - [[02 - Instalação & Configuração/02.8 - Instalação e Configuração no Windows|02.8 - Guia de Instalação e Setup no Windows]]
   - [[02 - Instalação & Configuração/02.9 - Gateway na Oracle Cloud (Ampere Always Free)|02.9 - Gateway Remoto na Oracle Cloud (Ampere Always Free)]]
   - [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
+  - [[02 - Instalação & Configuração/02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes|02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes]]
 - **03 - Validação & Smoke Tests:**
   - [[03 - Validação & Smoke Tests/03.1 - Testes Automatizados (Script)|03.1 - Execução do Script de Smoke Test]]
   - [[03 - Validação & Smoke Tests/03.2 - Testes Manuais (cURL & Hermes CLI)|03.2 - Verificação Manual via cURL e CLI]]
@@ -278,6 +279,18 @@ Caso deseje acessar imediatamente os modelos mais novos do Google Antigravity (`
 4. **Valide o setup:** execute `./scripts/test-cliproxyapi-hermes.sh` (ou `hermes chat -q "Responda apenas: OK" --oneshot`).
 
 📖 **Passo a passo completo:** [[02 - Instalação & Configuração/02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)|02.10 - Alternativa com CLIProxyAPI (Gemini 4 Hydrogen)]]
+
+---
+
+## 🎓 Uso Oficial com Créditos de Estudante GCP (Recomendado para Produção 24/7)
+
+Para operar múltiplos agentes sem risco de suspensão de conta OAuth, utilize a **API Oficial do Google Gemini (`provider: gemini`)** vinculada a um projeto do **Google Cloud Platform (GCP)** com créditos de estudante ou Free Trial ativos:
+
+1. Resgate os créditos em [cloud.google.com/edu](https://cloud.google.com/edu) (ou Free Trial de US$ 300), crie um projeto dedicado e configure alertas de orçamento (*Budgets & alerts*).
+2. No [Google AI Studio](https://aistudio.google.com/), gere uma `GEMINI_API_KEY` vinculada ao projeto GCP com Billing ativo.
+3. Configure `~/.hermes/.env` (`chmod 600`) e `~/.hermes/config.yaml` conforme [`config/hermes-gcp-official.config.example.yaml`](config/hermes-gcp-official.config.example.yaml).
+
+📖 **Passo a passo completo:** [[02 - Instalação & Configuração/02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes|02.11 - Conta Estudante GCP e Créditos Oficiais no Hermes]]
 
 ---
 
